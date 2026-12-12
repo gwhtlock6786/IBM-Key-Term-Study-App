@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="An offline AI flashcard study application for mastering IBM SkillsBuild artificial intelligence terminology."
+    />
+
+    <title>AI SkillsBuild | Flashcard Study Hub</title>
+
+    <!-- Application Styles -->
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <!-- Application Scripts -->
+    <script src="./js/data.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ========================================
+         APPLICATION HEADER
+    ========================================= -->
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="./index.html" class="brand" aria-label="AI SkillsBuild Home">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+
+          <span class="brand-text">
+            <span class="brand-name">AI SkillsBuild</span>
+            <span class="brand-subtitle">Flashcard Study Hub</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <span class="offline-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Offline Study
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ========================================
+           HERO SECTION
+      ========================================= -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="container hero-content">
+          <div class="hero-text">
+            <span class="eyebrow">AI LEARNING CENTER</span>
+
+            <h1 id="hero-title">
+              Master AI Terminology.
+              <span class="gradient-text">One Card at a Time.</span>
+            </h1>
+
+            <p class="hero-description">
+              Build your artificial intelligence vocabulary through interactive
+              flashcards. Study individual modules, review challenging terms,
+              and track your progress as you learn.
+            </p>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <span class="stat-number" id="total-modules">13</span>
+                <span class="stat-label">Learning Modules</span>
+              </div>
+
+              <div class="hero-stat">
+                <span class="stat-number" id="total-terms">272</span>
+                <span class="stat-label">Key Terms</span>
+              </div>
+
+              <div class="hero-stat">
+                <span class="stat-number" id="completed-modules">0</span>
+                <span class="stat-label">Modules Mastered</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-flashcard">
+              <span class="flashcard-tag">FLASHCARD PREVIEW</span>
+
+              <div class="preview-icon">✦</div>
+
+              <h2>Artificial Intelligence</h2>
+
+              <p>
+                Learn. Practice.
+                <br />
+                Master.
+              </p>
+
+              <div class="preview-footer">
+                <span>AI SkillsBuild</span>
+                <span>01 / 13</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           OVERALL STUDENT PROGRESS
+      ========================================= -->
+      <section class="progress-section" aria-labelledby="progress-title">
+        <div class="container">
+          <div class="progress-panel">
+            <div class="progress-panel-header">
+              <div>
+                <span class="section-eyebrow">YOUR LEARNING JOURNEY</span>
+
+                <h2 id="progress-title">Overall Study Progress</h2>
+
+                <p>Your progress is saved automatically on this device.</p>
+              </div>
+
+              <div class="overall-progress-value">
+                <span id="overall-progress-percent">0%</span>
+                <span class="progress-caption">Overall Mastery</span>
+              </div>
+            </div>
+
+            <div
+              class="progress-bar"
+              role="progressbar"
+              aria-label="Overall glossary mastery"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="overall-progress-bar"
+            >
+              <div
+                class="progress-bar-fill"
+                id="overall-progress-fill"
+                style="width: 0%"
+              ></div>
+            </div>
+
+            <div class="progress-details">
+              <div class="progress-detail">
+                <span class="progress-detail-number" id="mastered-terms">
+                  0
+                </span>
+                <span class="progress-detail-label"> Terms Mastered </span>
+              </div>
+
+              <div class="progress-detail">
+                <span class="progress-detail-number" id="remaining-terms">
+                  272
+                </span>
+                <span class="progress-detail-label"> Terms Remaining </span>
+              </div>
+
+              <div class="progress-detail">
+                <span class="progress-detail-number" id="modules-in-progress">
+                  0
+                </span>
+                <span class="progress-detail-label"> Modules In Progress </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           MODULE DASHBOARD
+      ========================================= -->
+      <section
+        class="modules-section"
+        id="modules"
+        aria-labelledby="modules-title"
+      >
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">EXPLORE THE CURRICULUM</span>
+
+              <h2 id="modules-title">Choose a Learning Module</h2>
+
+              <p>
+                Select a module to practice its terminology and strengthen your
+                understanding of artificial intelligence.
+              </p>
+            </div>
+
+            <div class="module-count-badge">
+              <span id="module-count-label">13 Modules</span>
+            </div>
+          </div>
+
+          <!--
+            Module cards will be generated by app.js.
+
+            Each card will include:
+            - Module number
+            - Module title
+            - Number of glossary terms
+            - Student mastery percentage
+            - Progress indicator
+            - Study / Resume button
+
+            Clicking a module will navigate to:
+            study.html?module=1
+          -->
+
+          <div class="modules-grid" id="modules-grid">
+            <p class="loading-message">Loading learning modules...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           COMPLETE GLOSSARY CHALLENGE
+      ========================================= -->
+      <section class="challenge-section" aria-labelledby="challenge-title">
+        <div class="container">
+          <div class="challenge-card">
+            <div class="challenge-content">
+              <span class="challenge-eyebrow">
+                THE ULTIMATE STUDY CHALLENGE
+              </span>
+
+              <h2 id="challenge-title">Complete Glossary Challenge</h2>
+
+              <p>
+                Ready to test your knowledge across the entire curriculum?
+                Practice all 272 key terms from all 13 modules in one
+                comprehensive flashcard session.
+              </p>
+
+              <div class="challenge-features">
+                <span class="challenge-feature">
+                  <span aria-hidden="true">✓</span>
+                  All 13 Modules
+                </span>
+
+                <span class="challenge-feature">
+                  <span aria-hidden="true">✓</span>
+                  Shuffled Flashcards
+                </span>
+
+                <span class="challenge-feature">
+                  <span aria-hidden="true">✓</span>
+                  Review Missed Terms
+                </span>
+              </div>
+
+              <a
+                href="./study.html?module=all"
+                class="btn btn-challenge"
+                id="challenge-start-btn"
+              >
+                Start Complete Challenge
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="challenge-visual" aria-hidden="true">
+              <div class="challenge-icon">★</div>
+              <span class="challenge-total">272</span>
+              <span class="challenge-total-label"> TERMS TO MASTER </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           STUDY TIPS
+      ========================================= -->
+      <section class="study-tips-section" aria-labelledby="study-tips-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">HOW IT WORKS</span>
+
+              <h2 id="study-tips-title">Study Smarter</h2>
+
+              <p>
+                Follow three simple steps to improve your recall and master AI
+                terminology.
+              </p>
+            </div>
+          </div>
+
+          <div class="tips-grid">
+            <article class="tip-card">
+              <div class="tip-number">01</div>
+
+              <h3>Choose Your Module</h3>
+
+              <p>
+                Select a specific learning module or challenge yourself with the
+                complete glossary.
+              </p>
+            </article>
+
+            <article class="tip-card">
+              <div class="tip-number">02</div>
+
+              <h3>Flip and Recall</h3>
+
+              <p>
+                Read the term, recall its meaning, and flip the flashcard to
+                reveal the definition.
+              </p>
+            </article>
+
+            <article class="tip-card">
+              <div class="tip-number">03</div>
+
+              <h3>Review and Master</h3>
+
+              <p>
+                Mark terms you know as correct and place challenging terms in
+                your redo pile for additional practice.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================
+         APPLICATION FOOTER
+    ========================================= -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <span class="footer-brand-name">AI SkillsBuild</span>
+
+          <p>
+            An offline flashcard study resource for artificial intelligence
+            terminology.
+          </p>
+        </div>
+
+        <div class="footer-info">
+          <span>13 Learning Modules</span>
+          <span class="footer-separator" aria-hidden="true">•</span>
+          <span>272 Key Terms</span>
+          <span class="footer-separator" aria-hidden="true">•</span>
+          <span>Offline Learning</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
